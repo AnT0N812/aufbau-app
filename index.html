@@ -43,21 +43,21 @@ nav button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-heig
   <svg id="plate" viewBox="0 0 430 290" role="img" aria-label="Teller mit Tagesfortschritt"></svg>
   <div class="mac" id="mac"></div>
  </div></div>
- <div class="wrap"><div class="note" id="setup" hidden><b>Größe, Alter und Alltag fehlen noch.</b><br>Dein Ziel ist bis dahin nur mit 180 cm und 22 Jahren geschätzt.<br><button data-go="profil">Jetzt eintragen</button></div><div id="slots"></div></div>
+ <div class="wrap"><div id="slots"></div></div>
 </section>
 <section id="v-plan" hidden><div class="table"><div class="wrap"><h1>Dein Essensplan</h1><p id="planinfo" style="margin:6px 0 14px"></p><div class="row" id="days" style="gap:5px"></div></div></div><div class="wrap"><div id="meals"></div><div class="row wrapit" style="margin-top:16px"><button id="shuffle">Woche neu mischen</button><button data-go="profil">Zutaten ausschließen</button></div></div></section>
 <section id="v-einkauf" hidden><div class="table"><div class="wrap"><h1>Einkaufsliste</h1><p style="margin:6px 0 12px">Für alle sieben Tage deines Plans. Mengen für Reis, Nudeln und Linsen sind roh.</p><div class="row wrapit"><button id="copy">Liste kopieren</button><button id="uncheck">Haken entfernen</button></div></div></div><div class="wrap" id="shop"></div></section>
 <section id="v-gewicht" hidden><div class="table"><div class="wrap"><h1 id="wtitle"></h1><p id="wsub" style="margin-top:6px"></p><svg id="chart" width="100%" height="230" role="img" aria-label="Gewichtsverlauf" style="display:block;margin-top:12px"></svg></div></div><div class="wrap">
- <form id="wform" class="row wrapit" style="align-items:end"><label class="grow">Datum<input type="date" id="wdate"></label><label class="grow">Gewicht in kg<input id="wkg" inputmode="decimal" placeholder="68,0" autocomplete="off"></label><button class="main" style="width:100%">Speichern</button></form>
+ <form id="wform" class="row wrapit" style="align-items:end"><label class="grow">Datum<input type="date" id="wdate"></label><label class="grow">Gewicht in kg<input id="wkg" inputmode="decimal" placeholder="z. B. 72,5" autocomplete="off"></label><button class="main" style="width:100%">Speichern</button></form>
  <p class="soft" style="margin:8px 0 18px">Am besten 3 bis 4 Mal pro Woche morgens nüchtern wiegen. Der Trend zählt, nicht der einzelne Tag.</p>
  <div id="trend"></div><h2 style="margin:24px 0 10px">Etappen</h2><div id="steps"></div><h2 style="margin:24px 0 6px">Einträge</h2><div id="wlist"></div></div></section>
-<section id="v-profil" hidden><div class="table"><div class="wrap"><h1>Dein Kalorienziel</h1><div id="calc" style="margin-top:12px"></div></div></div><div class="wrap">
+<section id="v-profil" hidden><div class="table"><div class="wrap"><h1 id="ptitle">Dein Kalorienziel</h1><div id="calc" style="margin-top:12px"></div></div></div><div class="wrap">
  <style>#pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips label{position:relative;font-size:15px}.chips input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;height:100%}.chips span{display:flex;align-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}.chips input:checked+span{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.chips input:focus-visible+span{outline:3px solid var(--red)}</style>
  <form id="pform">
   <label>Startgewicht (kg)<input id="p-start" inputmode="decimal"></label><label>Zielgewicht (kg)<input id="p-ziel" inputmode="decimal"></label>
   <label>Größe (cm)<input id="p-cm" inputmode="decimal"></label><label>Alter<input id="p-alter" inputmode="numeric"></label>
-  <label class="full">Formel für<select id="p-sex"><option value="m">Mann</option><option value="w">Frau</option></select></label>
-  <label class="full">Alltag und Training<select id="p-pal"><option value="1.4">Viel Sitzen, kaum Training</option><option value="1.6">Viel Sitzen, 3 bis 5 Mal Training pro Woche</option><option value="1.8">Viel auf den Beinen und Training</option><option value="2">Körperliche Arbeit und Training</option></select></label>
+  <label class="full">Formel für<select id="p-sex"><option value="" disabled>Bitte wählen</option><option value="m">Mann</option><option value="w">Frau</option></select></label>
+  <label class="full">Alltag und Training<select id="p-pal"><option value="" disabled>Bitte wählen</option><option value="1.4">Viel Sitzen, kaum Training</option><option value="1.6">Viel Sitzen, 3 bis 5 Mal Training pro Woche</option><option value="1.8">Viel auf den Beinen und Training</option><option value="2">Körperliche Arbeit und Training</option></select></label>
   <label class="full">Überschuss<select id="p-plus"><option value="250">Sanft: +250 kcal, weniger Fettaufbau</option><option value="400">Moderat: +400 kcal</option><option value="500">Zügig: +500 kcal, mehr Fettaufbau</option></select></label>
   <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px">Nicht im Essensplan</legend><div class="chips" id="excl"></div><p class="soft" style="margin-top:8px">Bei Allergien bitte immer die Packung prüfen. Der Plan kennt keine Spuren.</p></fieldset>
   <button class="main full">Speichern</button></form><p id="perr" role="alert" style="color:var(--red);font-weight:600;margin-top:10px"></p>
@@ -201,7 +201,7 @@ k3|Beeren-Skyr-Shake|3|skyr100 beeren125 osaft200 hafer40|Alles fein mixen.
 k4|Soja-Bananen-Shake|3|sojad350 hafer45 banane120|Alles fein mixen.
 k5|Dattel-Shake|3|sojad350 dattel45 banane120|Datteln kurz einweichen, dann alles fein mixen.`.split('\n').forEach(l=>{const a=l.split('|');R[a[0]]={id:a[0],s:a[0][0],n:a[1],min:a[2],z:a[3].split(' ').map(x=>{const m=x.match(/([a-z]+)(\d+)/);return[m[1],+m[2]]}),t:a[4]}});
 const EX=[['x','Fleisch'],['f','Fisch'],['m','Milch'],['g','Gluten'],['n','Nüsse'],['e','Ei'],['o','Soja']];
-const DEF={start:68,ziel:85,cm:180,alter:22,sex:'m',pal:1.6,plus:400,korr:0,ex:'',ok:false};
+const DEF={start:70,ziel:70,cm:175,alter:30,sex:'m',pal:1.6,plus:400,korr:0,ex:'',ok:false};
 const TAG=['Mo','Di','Mi','Do','Fr','Sa','So'];
 // ---------- Helfer ----------
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clone=o=>JSON.parse(JSON.stringify(o));
@@ -244,15 +244,16 @@ const IC={heute:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/
 $('tabs').innerHTML=Object.keys(TN).map(t=>`<button data-go="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t]}</svg>${TN[t]}</button>`).join('');
 let tab='heute',date=today(),autoDay=true,pday=(new Date().getDay()+6)%7,formDirty=false,open={};
 const dayDoc=()=>'tag-'+date,items=()=>get(dayDoc()).e||[];
-function go(t){tab=TN[t]?t:'heute';render();scrollTo(0,0)}
+const view=()=>prof().ok?tab:'profil'; // ohne eigene Werte zuerst das Formular
+function go(t){if(!prof().ok&&t!=='profil')toast('Trag zuerst deine Werte ein und speichere sie.');tab=TN[t]?t:'heute';render();scrollTo(0,0)}
 function render(){
+ const tab=view();
  for(const t in TN){$('v-'+t).hidden=t!==tab;const b=document.querySelector(`nav [data-go=${t}]`);t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
  ({heute:rHeute,plan:rPlan,einkauf:rShop,gewicht:rW,profil:rP})[tab]();
 }
 function rHeute(){
  if(autoDay)date=today();const c=calc(),it=items(),s=sum(it),df=Math.round((dt(date)-dt(today()))/864e5);
  $('dayname').textContent=df===0?'Heute':df===-1?'Gestern':df===1?'Morgen':dt(date).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
- $('setup').hidden=prof().ok||(!ready&&!localOnly);
  const cx=215,cy=145,r=112,U=2*Math.PI*r,rest=c.k-Math.round(s.k),cols=['#cf2a20','#e8863a','#7b2d8b','#5a9a3c','#3f6fb5'];let off=0;
  const arcs=SL.map(([id],i)=>{const v=sum(it.filter(e=>e.s===id)).k/Math.max(c.k,s.k)*U,h=v?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="18" stroke-dasharray="${Math.max(v-2,1)} ${U}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`:'';off+=v;return h}).join('');
  $('plate').innerHTML=`<ellipse cx="221" cy="155" rx="134" ry="132" fill="#2b1233" opacity=".16"/><g fill="var(--btn)"><path d="M36 40v44c0 10 6 15 11 17v142a6 6 0 0 0 12 0V101c5-2 11-7 11-17V40h-6v38h-5V40h-6v38h-5V40z"/><path d="M380 40c-15 14-20 48-17 98h9v105a6 6 0 0 0 12 0V40z"/></g><circle cx="${cx}" cy="${cy}" r="134" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#efe6f1" stroke-width="18"/>${arcs}<circle cx="${cx}" cy="${cy}" r="94" fill="#fbf8fc" stroke="#e6dce9"/><g text-anchor="middle" fill="#2b1233"><text x="${cx}" y="${cy+8}" font-family="Gabarito,sans-serif" font-weight="700" font-size="50">${nf(Math.abs(rest))}</text><text x="${cx}" y="${cy+34}" font-size="17">kcal ${rest>=0?'übrig':'über Ziel'}</text><text x="${cx}" y="${cy-42}" font-size="15">${nf(s.k)} von ${nf(c.k)}</text></g>`;
@@ -283,12 +284,12 @@ function rW(){
 }
 function draw(){const sv=$('chart'),W=sv.clientWidth;if(!W)return;const p=prof(),w=weights(),H=230,l=38,b=26,pts=w.length?w:[[today(),p.start]],x0=dt(pts[0][0])/864e5,x1=Math.max(x0+28,dt(pts[pts.length-1][0])/864e5),lo=Math.floor(Math.min(p.start,...pts.map(e=>e[1]))-1),hi=Math.ceil(Math.max(p.ziel,...pts.map(e=>e[1]))+1),X=d=>l+8+(d-x0)/(x1-x0)*(W-l-24),Y=v=>12+(hi-v)/(hi-lo)*(H-b-20),P=pts.map(e=>[X(dt(e[0])/864e5),Y(e[1])]),day=d=>new Date(d*864e5).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
  sv.innerHTML=[p.start,(p.start+p.ziel)/2].map(v=>`<path d="M${l} ${Y(v)}H${W}" stroke="var(--ink)" opacity=".2"/><text x="0" y="${Y(v)+5}" font-size="14" fill="var(--ink)">${nf(v,1)}</text>`).join('')+`<path d="M${l} ${Y(p.ziel)}H${W}" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="0" y="${Y(p.ziel)+5}" font-size="14" font-weight="700" fill="var(--ink)">${nf(p.ziel,1)}</text><text x="${W-4}" y="${Y(p.ziel)+20}" text-anchor="end" font-size="14" fill="var(--ink)">Ziel</text><polyline points="${P.map(q=>q.join()).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>${P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--ink)"/>`).join('')}<text x="${l+4}" y="${H-4}" font-size="14" fill="var(--ink)">${day(x0)}</text><text x="${W-4}" y="${H-4}" text-anchor="end" font-size="14" fill="var(--ink)">${day(x1)}</text>`}
-const ro=new ResizeObserver(()=>tab==='gewicht'&&draw());ro.observe($('chart'));
+const ro=new ResizeObserver(()=>view()==='gewicht'&&draw());ro.observe($('chart'));
 $('excl').innerHTML=EX.map(([k,n])=>`<label><input type="checkbox" id="x-${k}"><span>${n}</span></label>`).join('');
 const PF=['start','ziel','cm','alter','sex','pal','plus'];
-function rP(){const p=prof(),c=calc();
- $('calc').innerHTML=`<div class="big" style="font-size:50px;font-weight:700">${nf(c.k)} kcal</div><p>Bedarf ${nf(c.need)} kcal${c.plus?` + ${c.plus} Überschuss`:', Gewicht halten'}${p.korr?` ${p.korr>0?'+':'−'} ${Math.abs(p.korr)} Anpassung`:''}, bei ${nf(c.w,1)} kg</p><div class="mac" style="margin-top:12px"><div><span>Protein</span><b>${c.p} g</b></div><div><span>Kohlenhydrate</span><b>${c.c} g</b></div><div><span>Fett</span><b>${c.f} g</b></div></div>${p.ok?'':'<p style="margin-top:12px"><b>Noch geschätzt.</b> Bitte prüfe Größe, Alter und Alltag.</p>'}${p.korr?'<button id="korr0" style="margin-top:12px">Anpassung zurücksetzen</button>':''}`;
- if(!formDirty){PF.forEach(k=>$('p-'+k).value=typeof p[k]==='number'&&!['pal','plus'].includes(k)?String(p[k]).replace('.',','):p[k]);EX.forEach(([k])=>$('x-'+k).checked=p.ex.includes(k))}
+function rP(){const p=prof(),c=calc();$('ptitle').textContent=p.ok?'Dein Kalorienziel':'Willkommen';
+ $('calc').innerHTML=!p.ok?'<p>Trag unten deine Werte ein. Daraus entstehen dein Kalorienziel und dein Essensplan zum Zunehmen. Alles bleibt auf diesem Gerät.</p>':`<div class="big" style="font-size:50px;font-weight:700">${nf(c.k)} kcal</div><p>Bedarf ${nf(c.need)} kcal${c.plus?` + ${c.plus} Überschuss`:', Gewicht halten'}${p.korr?` ${p.korr>0?'+':'−'} ${Math.abs(p.korr)} Anpassung`:''}, bei ${nf(c.w,1)} kg</p><div class="mac" style="margin-top:12px"><div><span>Protein</span><b>${c.p} g</b></div><div><span>Kohlenhydrate</span><b>${c.c} g</b></div><div><span>Fett</span><b>${c.f} g</b></div></div>${p.korr?'<button id="korr0" style="margin-top:12px">Anpassung zurücksetzen</button>':''}`;
+ if(!formDirty){PF.forEach(k=>$('p-'+k).value=!p.ok&&k!=='plus'?'':typeof p[k]==='number'&&!['pal','plus'].includes(k)?String(p[k]).replace('.',','):p[k]);EX.forEach(([k])=>$('x-'+k).checked=p.ex.includes(k))}
 }
 // ---------- Dialoge ----------
 const dlg=$('dlg');let toastT;
@@ -334,7 +335,7 @@ $('copy').onclick=async()=>{const o=shopList(),t=Object.entries(o).map(([r,l])=>
 $('wform').onsubmit=e=>{e.preventDefault();const v=num($('wkg').value),d=$('wdate').value||today();if(!(v>=35&&v<=250))return toast('Bitte gib ein Gewicht zwischen 35 und 250 kg ein.');if(d>today())return toast('Das Datum liegt in der Zukunft.');change('gewicht',x=>{x[d]=Math.round(v*10)/10});$('wkg').value='';$('wdate').value=today();toast('Gewicht gespeichert')};
 $('pform').oninput=()=>formDirty=true;
 $('pform').onsubmit=e=>{e.preventDefault();const o={};PF.forEach(k=>o[k]=k==='sex'?$('p-sex').value:num($('p-'+k).value));o.ex=EX.filter(([k])=>$('x-'+k).checked).map(x=>x[0]).join('');o.ok=true;
- const er=!(o.start>=35&&o.start<=250&&o.ziel>=35&&o.ziel<=250)?'Bitte prüfe Start- und Zielgewicht.':!(o.cm>=130&&o.cm<=230)?'Bitte gib die Größe in cm an, zum Beispiel 180.':!(o.alter>=18&&o.alter<=99)?'Die Formel gilt hier nur für Erwachsene ab 18 Jahren.':'';$('perr').textContent=er;if(er)return;formDirty=false;change('profil',d=>Object.assign(d,o));scrollTo(0,0);toast('Gespeichert. Plan und Portionen sind angepasst.')};
+ const er=!(o.start>=35&&o.start<=250&&o.ziel>=35&&o.ziel<=250)?'Bitte prüfe Start- und Zielgewicht.':o.ziel<o.start?'Die App ist zum Zunehmen oder Halten gedacht. Das Zielgewicht darf nicht unter dem Startgewicht liegen.':!(o.cm>=130&&o.cm<=230)?'Bitte gib die Größe in cm an, zum Beispiel 180.':!(o.alter>=18&&o.alter<=99)?'Die Formel gilt hier nur für Erwachsene ab 18 Jahren.':!o.sex||!o.pal?'Bitte wähle Formel und Alltag aus.':'';$('perr').textContent=er;if(er)return;formDirty=false;if(!prof().ok)tab='heute';change('profil',d=>Object.assign(d,o));scrollTo(0,0);toast('Gespeichert. Plan und Portionen sind angepasst.')};
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TN[t]&&t!==tab)go(t)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoDay&&date!==today())render()});
 $('bak').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(docs));toast('Sicherung kopiert')}catch{toast('Kopieren wurde blockiert')}};
