@@ -40,7 +40,7 @@ nav button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-heig
 <main>
 <section id="v-heute">
  <div class="table"><div class="wrap">
-  <div class="row"><button class="ico" id="prev" aria-label="Vorheriger Tag">‹</button><h1 id="dayname" class="grow" style="text-align:center;font-size:26px">Heute</h1><button class="ico" id="next" aria-label="Nächster Tag">›</button></div><p id="hi" style="text-align:center;font-weight:600" hidden></p>
+  <div class="row"><button class="ico" id="prev" aria-label="Vorheriger Tag">‹</button><h1 id="dayname" class="grow" style="text-align:center;font-size:26px">Heute</h1><button class="ico" id="next" aria-label="Nächster Tag">›</button></div><div style="text-align:center"><button id="hi" data-profile="1" style="margin-top:4px">Profile</button></div>
   <svg id="plate" viewBox="0 0 430 290" role="img" aria-label="Teller mit Tagesfortschritt"></svg>
   <div class="mac" id="mac"></div>
  </div></div>
@@ -54,6 +54,7 @@ nav button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-heig
  <div id="trend"></div><h2 style="margin:24px 0 10px">Etappen</h2><div id="steps"></div><h2 style="margin:24px 0 6px">Einträge</h2><div id="wlist"></div></div></section>
 <section id="v-profil" hidden><div class="table"><div class="wrap"><h1 id="ptitle">Dein Kalorienziel</h1><div id="calc" style="margin-top:12px"></div></div></div><div class="wrap">
  <style>#pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips label{position:relative;font-size:15px}.chips input{position:absolute;opacity:0;inset:0;margin:0;min-height:0;height:100%}.chips span{display:flex;align-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}.chips input:checked+span{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.chips input:focus-visible+span{outline:3px solid var(--red)}</style>
+ <div id="profs" style="margin-bottom:22px"></div>
  <form id="pform">
   <label class="full">Dein Name (freiwillig)<input id="p-name" maxlength="30" autocomplete="given-name"></label>
   <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px">Deine Farbe</legend><div class="chips" id="farben"></div></fieldset>
@@ -65,7 +66,7 @@ nav button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-heig
   <label class="full">Mahlzeiten am Tag<select id="p-meals"><option value="3">3: Frühstück, Mittag, Abend</option><option value="4">4: dazu ein Snack</option><option value="5">5: dazu Snack und Shake</option></select></label>
   <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px">Nicht im Essensplan</legend><div class="chips" id="excl"></div><p class="soft" style="margin-top:8px">Bei Allergien bitte immer die Packung prüfen. Der Plan kennt keine Spuren. Beim Scannen warnt dich die App, wenn die Datenbank eines deiner Allergene nennt. Fleisch erkennt sie dabei nicht.</p></fieldset>
   <button class="main full">Speichern</button></form><p id="perr" role="alert" style="color:var(--red);font-weight:600;margin-top:10px"></p>
- <div id="hidden" style="margin-top:20px"></div><h2 style="margin:28px 0 8px">Sicherung</h2><p>Deine Daten liegen nur auf diesem Gerät. Beim Scannen fragt die App die Produktdatenbank Open Food Facts ab und überträgt dabei die Codenummer und deine IP-Adresse. Das Kamerabild bleibt auf dem Gerät. Kopiere sie ab und zu in deine Notizen.</p><button id="bak" style="margin:10px 0">Sicherung kopieren</button><details><summary>Sicherung einspielen</summary><label>Kopierten Text hier einfügen<input id="bin" autocomplete="off"></label><button id="bgo" style="margin-top:10px">Einspielen und Daten ersetzen</button></details>
+ <div id="hidden" style="margin-top:20px"></div><h2 style="margin:28px 0 8px">Sicherung</h2><p>Deine Daten liegen nur auf diesem Gerät. Beim Scannen fragt die App die Produktdatenbank Open Food Facts ab und überträgt dabei die Codenummer und deine IP-Adresse. Das Kamerabild bleibt auf dem Gerät. Kopiere deine Daten ab und zu in deine Notizen. Eine Sicherung gilt immer für das Profil, das gerade offen ist.</p><button id="bak" style="margin:10px 0">Sicherung kopieren</button><details><summary>Sicherung einspielen</summary><label>Kopierten Text hier einfügen<input id="bin" autocomplete="off"></label><button id="bgo" style="margin-top:10px">Einspielen und Daten dieses Profils ersetzen</button></details>
  <h2 style="margin:28px 0 8px">So wird gerechnet</h2><p>Grundumsatz nach Mifflin-St. Jeor, mal Aktivitätsfaktor, plus Überschuss. Protein: 1,8 g pro kg Körpergewicht, Fett: 30 % der Kalorien, der Rest sind Kohlenhydrate. Das ist ein Startwert. Verlässlich wird er erst durch dein Gewicht über mehrere Wochen.</p>
  <p style="margin-top:12px">Dauerhaft 2 g Protein pro kg oder mehr sind laut DGE-Arbeitsgruppe Sporternährung nicht sicher unbedenklich für die Nieren. Bei Nierenerkrankung, Diabetes oder anderen Vorerkrankungen kläre den Plan vorher ärztlich ab.</p>
  <p class="soft" style="margin-top:12px">Quellen: DGE-Position „Proteinzufuhr im Sport" (2020); Slater et al., Frontiers in Nutrition (2019), zum Energieüberschuss. Nährwerte sind gerundete Richtwerte, Packungsangaben gehen vor. Produktdaten beim Scannen: <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Code-Erkennung: zxing-wasm (MIT).</p></div></section>
@@ -213,10 +214,16 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const nf=(x,d=0)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d}),num=s=>parseFloat(String(s).replace(',','.')),uid=()=>Math.random().toString(36).slice(2,10);
 const mac=(f,g)=>({k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100}),sum=a=>a.reduce((s,e)=>({k:s.k+e.k,p:s.p+e.p,c:s.c+e.c,f:s.f+e.f}),{k:0,p:0,c:0,f:0});
 // ---------- Speicher: ein Dokument pro Tag, privat pro Person ----------
+// Profile: jedes hat einen eigenen Speicherplatz. Das erste behält den alten Schlüssel 'aufbau'.
+let P={akt:'p1',l:['p1']};
+try{const x=JSON.parse(localStorage.getItem('aufbau-profile'));if(x&&Array.isArray(x.l)&&x.l.length&&x.l.every(i=>typeof i==='string'&&/^p[a-z0-9]+$/.test(i)))P={l:x.l,akt:x.l.includes(x.akt)?x.akt:x.l[0]}}catch{}
+const pkey=i=>i==='p1'?'aufbau':'aufbau:'+i,pload=i=>{try{const o=JSON.parse(localStorage.getItem(pkey(i))||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return{}}};
+function psave(){try{localStorage.setItem('aufbau-profile',JSON.stringify(P));return true}catch{say('Speichern klappt auf diesem Gerät gerade nicht.');return false}}
+const plist=()=>P.l.map((i,n)=>{const q=(i===P.akt?docs:pload(i)).profil||{};return{i,n:q.name||'Profil '+(n+1),f:FARB.some(f=>f[0]===q.farbe)?q.farbe:'gelb'}});
 let docs={},col=null,ready=false,localOnly=false,pend=[],dirty={},busy={};
 const get=n=>docs[n]||{};
 function change(n,fn){const d=clone(get(n));fn(d);docs[n]=d;if(ready){dirty[n]=1;flush(n)}else{pend.push([n,fn]);keep()}render()}
-function keep(){if(localOnly)try{localStorage.setItem('aufbau',JSON.stringify(docs))}catch{say('Speichern klappt auf diesem Gerät gerade nicht.')}}
+function keep(){if(localOnly)try{localStorage.setItem(pkey(P.akt),JSON.stringify(docs))}catch{say('Speichern klappt auf diesem Gerät gerade nicht.')}}
 async function flush(n){if(busy[n])return;busy[n]=1;let tries=0;
  while(dirty[n]){delete dirty[n];try{await col.doc(n).set(clone(docs[n]));tries=0;say('')}catch(e){dirty[n]=1;if(tries++>2){say('Speichern klappt gerade nicht. Deine letzte Änderung ist noch nicht gesichert.');break}await new Promise(r=>setTimeout(r,900*tries+Math.random()*400))}}
  busy[n]=0}
@@ -224,7 +231,7 @@ function say(t){$('status').textContent=t;$('status').hidden=!t}
 async function connect(){
  const t=setTimeout(()=>say('Deine gespeicherten Daten sind noch nicht erreichbar. Ich versuche es weiter.'),10000);
  let db=null,id=null;try{db=await window.claude?.use('db');const u=await window.claude?.use('user');id=await u?.id()}catch{}
- const local=()=>{clearTimeout(t);localOnly=true;try{const o=JSON.parse(localStorage.getItem('aufbau')||'{}');docs=o;const p=pend;pend=[];p.forEach(([n,fn])=>{const d=clone(get(n));fn(d);docs[n]=d})}catch{}keep();say('');render()};
+ const local=()=>{clearTimeout(t);localOnly=true;try{docs=pload(P.akt);const p=pend;pend=[];p.forEach(([n,fn])=>{const d=clone(get(n));fn(d);docs[n]=d})}catch{}keep();say('');render();if(P.l.length>1)profDlg()};
  if(!db||!id)return local();
  col=db.collection('data/users/'+id);
  col.onSnapshot(s=>{const srv={};s.docs.forEach(d=>srv[d.id]=d.data());
@@ -251,7 +258,7 @@ const dayDoc=()=>'tag-'+date,items=()=>get(dayDoc()).e||[];
 const view=()=>prof().ok?tab:'profil'; // ohne eigene Werte zuerst das Formular
 function go(t){if(!prof().ok&&t!=='profil')toast('Trag zuerst deine Werte ein und speichere sie.');tab=TN[t]?t:'heute';render();scrollTo(0,0)}
 function render(){
- const tab=view(),me=prof();document.documentElement.dataset.farbe=FARB.some(f=>f[0]===me.farbe)?me.farbe:'gelb';$('hi').hidden=!me.name;$('hi').textContent='Hallo '+me.name;
+ const tab=view(),me=prof();document.documentElement.dataset.farbe=FARB.some(f=>f[0]===me.farbe)?me.farbe:'gelb';$('hi').textContent=me.name?'Hallo '+me.name+' ▾':P.l.length>1?plist().find(x=>x.i===P.akt).n+' ▾':'Profile ▾';$('profs').innerHTML=me.ok||P.l.length>1?`<div class="row"><p class="grow">Profil: <b>${esc(plist().find(x=>x.i===P.akt).n)}</b></p><button data-profile="1">Wechseln oder neu</button></div>`:'';
  for(const t in TN){$('v-'+t).hidden=t!==tab;const b=document.querySelector(`nav [data-go=${t}]`);t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
  ({heute:rHeute,plan:rPlan,einkauf:rShop,gewicht:rW,profil:rP})[tab]();
 }
@@ -344,6 +351,12 @@ function toast(t,undo){clearTimeout(toastT);$('toast').textContent=t;if(undo){co
 function log(es,t){const dn=dayDoc(),ids=es.map(e=>e.id);change(dn,d=>{d.e=[...(d.e||[]).filter(x=>!ids.includes(x.id)),...es]});toast(t,()=>change(dn,d=>{d.e=(d.e||[]).filter(e=>!ids.includes(e.id))}))}
 const allFood=()=>[...Object.entries(get('eigene')).map(([id,f])=>({...f,id,own:1})),...Object.values(F)];
 function show(t,h){stopScan();$('dt').textContent=t;$('dbody').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function profDlg(){show('Wer bist du?',plist().map(x=>`<button class="item" data-prof="${x.i}" style="min-height:60px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#2b1233;background:${FCOL[x.f]}">${esc([...x.n][0].toUpperCase())}</span><b style="flex:1;white-space:normal">${esc(x.n)}</b>${x.i===P.akt?'<span class="soft">offen</span>':''}</button>`).join('')+`<form id="pneu" style="margin-top:16px"><label>Neues Profil<input id="pnn" maxlength="30" placeholder="Name" autocomplete="off"></label><button class="main" style="margin-top:10px">Profil anlegen</button><p id="pne" role="alert" style="color:var(--red);font-weight:600"></p></form><p class="soft" style="margin-top:12px">Profile gelten nur auf diesem Gerät und sind nicht mit einem Passwort geschützt.</p><button class="link" data-profweg="1">Offenes Profil löschen</button>`);
+ $('pneu').onsubmit=e=>{e.preventDefault();const n=$('pnn').value.trim().slice(0,30);if(!n)return $('pne').textContent='Bitte gib einen Namen ein.';if(plist().some(x=>x.n.toLowerCase()===n.toLowerCase()))return $('pne').textContent='Diesen Namen gibt es schon.';const i='p'+uid();P.l.push(i);openProf(i,{profil:{name:n}})}}
+const FCOL={gelb:'#ffc933',minze:'#8fe0b8',himmel:'#8fd0ff',koralle:'#ffa48f',flieder:'#d3b5ff'};
+function openProf(i,neu){stopScan();clearTimeout(toastT);$('toast').hidden=true;P.akt=i;docs=neu||pload(i);psave();if(neu)keep();
+ tab='heute';date=today();autoDay=true;pday=(new Date().getDay()+6)%7;formDirty=false;open={};['wkg','bin'].forEach(k=>$(k).value='');$('wdate').value=today();$('perr').textContent='';if(dlg.open)dlg.close();render();scrollTo(0,0)}
+function delProf(){const x=plist().find(x=>x.i===P.akt);show('Profil löschen?',`<p>Alle Einträge, Gewichte und Pläne von <b>${esc(x.n)}</b> werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="row wrapit" style="margin-top:14px"><button class="main" data-profja="1">Endgültig löschen</button><button data-profile="1">Abbrechen</button></div>`)}
 function addDlg(s){const n=SL.find(x=>x[0]===s)[1];
  show(n,`<button class="main" data-scan="${s}" style="width:100%;margin-bottom:14px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:middle"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg> Code scannen</button><label>Lebensmittel suchen<input id="q" type="search" placeholder="z. B. Banane" autocomplete="off"></label><div id="res" style="margin:10px 0"></div><details><summary>Nur Kalorien eintragen</summary><form id="quick"><label>Was war es?<input id="qn" autocomplete="off"></label><div class="row" style="margin:10px 0"><label class="grow">kcal<input id="qk" inputmode="decimal"></label><label class="grow">Protein (g)<input id="qp" inputmode="decimal"></label></div><button class="main">Eintragen</button></form></details><details><summary>Eigenes Lebensmittel anlegen</summary><form id="own"><p class="soft">Werte pro 100 g von der Packung.</p><label>Name<input id="on" autocomplete="off"></label><div class="row" style="margin:10px 0"><label class="grow">kcal<input id="ok" inputmode="decimal"></label><label class="grow">Protein<input id="op" inputmode="decimal"></label></div><div class="row" style="margin-bottom:10px"><label class="grow">Kohlenhydrate<input id="oc" inputmode="decimal"></label><label class="grow">Fett<input id="of" inputmode="decimal"></label></div><button class="main">Anlegen</button></form></details><p id="derr" role="alert" style="color:var(--red);font-weight:600"></p>`);
  const res=()=>{const q=$('q').value.trim().toLowerCase(),cnt={};if(!q)for(let i=0;i<14;i++)(get('tag-'+add(today(),-i)).e||[]).forEach(e=>e.fid&&(cnt[e.fid]=(cnt[e.fid]||0)+1));
@@ -372,6 +385,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(D.korr){const v=+D.korr,k=today();change('profil',d=>{d.korr=(d.korr||0)+v;d.kd=k});toast('Kalorienziel angepasst')}
  else if(D.fav){const on=!fav(D.fav);change('profil',d=>{d.fav=d.fav||{};if(on)d.fav[D.fav]=1;else delete d.fav[D.fav]});toast(on?'Favorit gemerkt. Er kommt beim Mischen öfter dran.':'Kein Favorit mehr')}
  else if(D.weg){const id=D.weg;if(pool(R[id].s).length<2)return toast('Das ist das letzte passende Rezept für diese Mahlzeit.');change('profil',d=>{d.no=d.no||{};d.no[id]=1});toast('Ausgeblendet',()=>change('profil',d=>{if(d.no)delete d.no[id]}))}
+ else if(D.profile)profDlg();
+ else if(D.prof){if(D.prof===P.akt)dlg.close();else openProf(D.prof)}
+ else if(D.profweg)delProf();
+ else if(D.profja){const i=P.akt;try{localStorage.removeItem(pkey(i))}catch{}P.l=P.l.filter(x=>x!==i);if(P.l.length)openProf(P.l[0]);else{P.l=['p1'];openProf('p1',{})}toast('Profil gelöscht')}
  else if(b.id==='unhide')change('profil',d=>{delete d.no});
  else if(D.scan)scanDlg(D.scan);
  else if(b.id==='korr0')change('profil',d=>{d.korr=0;delete d.kd});
