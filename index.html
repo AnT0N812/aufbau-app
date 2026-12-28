@@ -31,11 +31,12 @@ input[type=date]{-webkit-appearance:none;appearance:none}button{touch-action:man
 .item{display:flex;width:100%;gap:12px;align-items:center;background:none;border-radius:8px;padding:6px 0;text-align:left;font-weight:400}.item span:first-child{flex:1}.item b{white-space:nowrap}
 .sug{background:var(--field);border-radius:14px;padding:12px 14px;margin-top:8px}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-nav button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--soft)}nav button[aria-current=page]{color:var(--red)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#sub{max-width:760px;margin:auto;padding:0 16px 10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}#sub button{border-radius:12px;background:var(--field);min-height:44px;font-weight:600}#sub button[aria-current=page]{background:var(--btn);color:var(--btnink)}
+#tabs button{background:none;border-radius:0;padding:6px 0;font-size:13px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--soft)}#tabs button[aria-current=page]{color:var(--red)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .note{background:var(--table);border-radius:14px;padding:14px 16px;margin-bottom:18px}.note button{background:var(--btn);color:var(--btnink);margin-top:10px}
 </style>
-<nav aria-label="Bereiche"><div id="tabs"></div></nav>
+<nav aria-label="Bereiche"><div id="tabs"></div><div id="sub" hidden></div></nav>
 <div id="status" class="wrap soft" role="status" style="padding-block:8px" hidden></div>
 <main>
 <section id="v-heute">
@@ -272,7 +273,11 @@ const amt=(f,g)=>f.u?`${nf(g/f.por,1)} ${f.pn} (${nf(g)} g)`:`${nf(g)} g`;
 function trend(){const w=weights().filter(x=>x[0]>=add(today(),-28)&&x[0]<=today());if(w.length<4)return null;const x=w.map(e=>dt(e[0])/864e5),y=w.map(e=>e[1]);if(x[x.length-1]-x[0]<12)return null;const mx=x.reduce((a,b)=>a+b)/x.length,my=y.reduce((a,b)=>a+b)/y.length;let a=0,b=0;x.forEach((v,i)=>{a+=(v-mx)*(y[i]-my);b+=(v-mx)**2});return a/b*7}
 // ---------- Ansichten ----------
 const IC={heute:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',plan:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',einkauf:'<path d="M4 9h16l-2 11H6zM8 9l3-6M16 9l-3-6"/>',gewicht:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',training:'<path d="M8 12h8M6 7v10M3 9v6M18 7v10M21 9v6"/>'},TN={heute:'Heute',plan:'Plan',einkauf:'Einkauf',gewicht:'Gewicht',profil:'Ziel',training:'Training'};
-$('tabs').innerHTML=Object.keys(TN).map(t=>`<button data-go="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t]}</svg>${TN[t]}</button>`).join('');
+// Vier Reiter, zwei davon mit Unterseiten. Der Reiter merkt sich die zuletzt offene Unterseite.
+const GR=[['heute','Heute',[['heute','']]],['einkauf','Einkaufen',[['einkauf','Einkaufsliste'],['plan','Essensplan']]],['training','Training',[['training','']]],['profil','Profil',[['profil','Ziel'],['gewicht','Gewicht']]]],zul={};
+$('tabs').innerHTML=GR.map(([k,n])=>`<button data-gr="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${n}</button>`).join('');
+const nurl=(b,on)=>on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+function rNav(t){const g=GR.find(g=>g[2].some(x=>x[0]===t));zul[g[0]]=t;document.querySelectorAll('#tabs button').forEach(b=>nurl(b,b.dataset.gr===g[0]));const q=$('sub');q.hidden=g[2].length<2||!prof().ok;if(q.dataset.g!==g[0]){q.dataset.g=g[0];q.innerHTML=g[2].map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('')}q.querySelectorAll('button').forEach(b=>nurl(b,b.dataset.go===t))}
 let tab='heute',date=today(),autoDay=true,pday=(new Date().getDay()+6)%7,formDirty=false,open={};
 const dayDoc=()=>'tag-'+date,items=()=>get(dayDoc()).e||[];
 const view=()=>prof().ok?tab:'profil'; // ohne eigene Werte zuerst das Formular
@@ -280,7 +285,7 @@ function go(t){if(!prof().ok&&t!=='profil')toast('Trag zuerst deine Werte ein un
 function render(){
  document.querySelector('main').hidden=document.querySelector('nav').hidden=zu;if(zu){document.documentElement.dataset.farbe='gelb';return}
  const tab=view(),me=prof();document.documentElement.dataset.farbe=FARB.some(f=>f[0]===me.farbe)?me.farbe:'gelb';$('hi').textContent='Hallo '+(me.name||'du')+' ▾';$('profs').innerHTML=`<div class="row"><p class="grow">Angemeldet als <b>${esc(plist().find(x=>x.i===P.akt).n)}</b></p><button data-profile="1">Konto</button></div>`;
- for(const t in TN){$('v-'+t).hidden=t!==tab;const b=document.querySelector(`nav [data-go=${t}]`);t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+ for(const t in TN)$('v-'+t).hidden=t!==tab;rNav(tab);
  ({heute:rHeute,plan:rPlan,einkauf:rShop,gewicht:rW,profil:rP,training:rT})[tab]();
 }
 function rHeute(){
@@ -416,7 +421,7 @@ function pwDlg(){show('Passwort ändern',`<form id="pset">${PWF(plist().find(x=>
 async function sperren(){document.querySelector('main').hidden=document.querySelector('nav').hidden=true;await chain;location.reload()}
 
 function openProf(i,d,k,s){stopScan();clearTimeout(toastT);$('toast').hidden=true;P.akt=i;zu=false;key=k||null;salt=s||null;docs=d||pload(i);meta();psave();
- tab='heute';date=today();autoDay=true;pday=(new Date().getDay()+6)%7;formDirty=false;open={};mon=null;['wkg','bin','ekn'].forEach(k=>$(k).value='');$('wdate').value=today();$('perr').textContent='';if(dlg.open)dlg.close();render();scrollTo(0,0)}
+ tab='heute';date=today();autoDay=true;pday=(new Date().getDay()+6)%7;formDirty=false;open={};for(const k in zul)delete zul[k];mon=null;['wkg','bin','ekn'].forEach(k=>$(k).value='');$('wdate').value=today();$('perr').textContent='';if(dlg.open)dlg.close();render();scrollTo(0,0)}
 function delProf(i){const x=plist().find(x=>x.i===i);show('Konto löschen?',`<p>Alle Einträge, Gewichte und Pläne von <b>${esc(x.n)}</b> werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="row wrapit" style="margin-top:14px"><button class="main" data-profja="${i}">Endgültig löschen</button><button data-profile="1">Abbrechen</button></div>`)}
 function addDlg(s){const n=SL.find(x=>x[0]===s)[1];
  show(n,`<button class="main" data-scan="${s}" style="width:100%;margin-bottom:14px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:middle"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg> Code scannen</button><label>Lebensmittel suchen<input id="q" type="search" placeholder="z. B. Banane" autocomplete="off"></label><div id="res" style="margin:10px 0"></div><details><summary>Nur Kalorien eintragen</summary><form id="quick"><label>Was war es?<input id="qn" autocomplete="off"></label><div class="row" style="margin:10px 0"><label class="grow">kcal<input id="qk" inputmode="decimal"></label><label class="grow">Protein (g)<input id="qp" inputmode="decimal"></label></div><button class="main">Eintragen</button></form></details><details><summary>Eigenes Lebensmittel anlegen</summary><form id="own"><p class="soft">Werte pro 100 g von der Packung.</p><label>Name<input id="on" autocomplete="off"></label><div class="row" style="margin:10px 0"><label class="grow">kcal<input id="ok" inputmode="decimal"></label><label class="grow">Protein<input id="op" inputmode="decimal"></label></div><div class="row" style="margin-bottom:10px"><label class="grow">Kohlenhydrate<input id="oc" inputmode="decimal"></label><label class="grow">Fett<input id="of" inputmode="decimal"></label></div><button class="main">Anlegen</button></form></details><p id="derr" role="alert" style="color:var(--red);font-weight:600"></p>`);
@@ -499,7 +504,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(D.vorl){const old=clone(get('training')),v=clone(VORL[D.vorl][2]),set=x=>change('training',d=>{for(const k in d)delete d[k];Object.assign(d,clone(x))});if(dlg.open)dlg.close();set({t:v,seit:old.seit||today()});scrollTo(0,0);return toast('Plan übernommen',()=>set(old))}
  if(D.uweg){const[i,j]=D.uweg.split(','),k='d'+i,o=clone(tt()[k]),n=o.u[j].n;change('training',d=>{d.t[k].u.splice(j,1);if(!d.t[k].u.length)delete d.t[k]});return toast(n+' gelöscht'+(o.u.length<2?'. Der Tag ist jetzt ein Ruhetag.':''),()=>change('training',d=>{d.t[k]=o}))}
  if(D.logweg){const k=D.logweg,o=clone(get('sport')[k]);change('sport',d=>{delete d[k]});dlg.close();return toast('Eintrag gelöscht',()=>change('sport',d=>{d[k]=o}))}
- if(D.go)go(D.go);else if(D.add)addDlg(D.add);else if(D.day){pday=+D.day;render()}else if(D.swap)swapDlg(+D.swap);
+ if(D.gr)go(zul[D.gr]||D.gr);else if(D.go)go(D.go);else if(D.add)addDlg(D.add);else if(D.day){pday=+D.day;render()}else if(D.swap)swapDlg(+D.swap);
  else if(D.eat){const i=+D.eat,m=scale(planId((dt(date).getDay()+6)%7,i),i);log([{id:uid(),s:SL[i][0],r:m.r.id,n:m.r.n,k:m.k,p:m.p,c:m.c,f:m.f}],m.r.n+' eingetragen')}
  else if(D.edit){const en=items().find(x=>x.id===D.edit),f=en&&en.fid&&allFood().find(x=>x.id===en.fid);if(!en)return;if(f)amtDlg(en.s,f,en);else{show(en.n,`<p>${nf(en.k)} kcal, ${nf(en.p)} g Protein</p><label style="margin:12px 0">Wie viel davon hast du gegessen?<select id="part"><option value="1">Alles</option><option value=".75">Drei Viertel</option><option value=".5">Die Hälfte</option><option value="1.5">Anderthalb Portionen</option></select></label><div class="row"><button class="main grow" id="pok">Übernehmen</button><button id="pdel">Löschen</button></div>`);$('pok').onclick=()=>{const q=+$('part').value;dlg.close();if(q!==1)change(dayDoc(),d=>{d.e=(d.e||[]).map(x=>x.id===en.id?{...x,k:en.k*q,p:en.p*q,c:en.c*q,f:en.f*q}:x)})};$('pdel').onclick=()=>{dlg.close();rem(en)}}}
  else if(D.wdel){const v=get('gewicht')[D.wdel];change('gewicht',d=>{delete d[D.wdel]});toast('Eintrag gelöscht',()=>change('gewicht',d=>{d[D.wdel]=v}))}
